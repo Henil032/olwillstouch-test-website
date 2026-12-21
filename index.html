@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OlwillsTouch Care Foundation — Sharing Love. Caring for the Elderly.</title>
+
+  <!-- Google Fonts: Editorial Serif + Clean Geometric Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    if (localStorage.getItem('nexora-theme') === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      document.documentElement.style.colorScheme = 'dark';
+      document.documentElement.style.backgroundColor = '#0F1714';
+    }
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body id="top">
+
+  <!-- Main Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <!-- Drop your logo in images/logo.svg.png (or update the filename below) -->
+        <img
+          src="images/logo.svg.png"
+          alt="OlwillsTouch Care Foundation Logo"
+          class="brand-logo"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+        />
+        <span class="brand-mark" style="display: none;">O</span>
+        <span>OlwillsTouch Care Foundation</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="active-link">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+       <li class="has-dropdown">
+  <a href="#memorial" class="dropdown-trigger" aria-expanded="false">
+    Abraham Williams Memorial <span aria-hidden="true">▾</span>
+  </a>
+  <ul class="dropdown-menu">
+    <li><a href="founder/founder-biography.html">Abraham Williams' Biography</a></li>
+    <li><a href="founder/founder-biography.html#memorial-family">Condolences from Family</a></li>
+    <li><a href="founder/founder-biography.html#memorial-tributes">Tributes from Friends & Colleagues</a></li>
+  </ul>
+</li>
+        <li><a href="#focus-areas">Our Focus</a></li>
+
+        <!-- Approach & Leadership Dropdown -->
+        <li class="has-dropdown">
+          <a href="#approach" class="dropdown-trigger">Our Approach ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="#approach">About Dementia</a></li>
+            <li><a href="#who-we-serve">Who We Serve</a></li>
+            <li><a href="#team">Our Team</a></li>
+          </ul>
+        </li>
+        <li><a href="programmes.html">Programmes</a></li>
+        <li class="collapsed-only-item"><a href="alzheimers-disease.html">Alzheimer's Disease</a></li>
+        <li class="collapsed-only-item"><a href="gallery.html">Gallery</a></li>
+        <li class="collapsed-only-item"><a href="Events.html">Events</a></li>
+        <li class="collapsed-only-item"><a href="Resources.html">Resources</a></li>
+        <li class="collapsed-only-item"><a href="Publicity.html">Publicity</a></li>
+
+        <!-- More Dropdown -->
+        <li class="has-dropdown">
+          <a href="#contact" class="dropdown-trigger">More ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="#partners">Partnerships</a></li>
+            <li><a href="donate.html">Donate</a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">☾</button>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">
+          <span class="menu-line line-top"></span>
+          <span class="menu-line line-mid"></span>
+          <span class="menu-line line-bot"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- STEP 1: Full-Bleed Hero Section -->
+  <section class="hero-full" id="mission" style="background-image: url('images/hero-elderly.webp'); background-size: cover; background-position: center 20%;">
+    <div class="hero-full-overlay"></div>
+    <div class="container hero-full-inner">
+      <div class="hero-full-content">
+        <h1>Sharing Love. Caring for the Elderly. Restoring Dignity.</h1>
+        <p class="hero-full-lead">
+          OlwillsTouch Care Foundation supports older adults and individuals living with dementia—so no senior ever feels forgotten, neglected, or left behind.
+        </p>
+
+        <!-- Two Icon + Text Callouts -->
+        <div class="hero-highlights">
+          <div class="hero-highlight-item">
+            <span class="hero-highlight-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+            </span>
+            <p>Person-Centred Dementia Care<br />— Every Touch of Kindness Matters.</p>
+          </div>
+
+          <div class="hero-highlight-item">
+            <span class="hero-highlight-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </span>
+            <p>Family & Caregiver Support<br />— Empowering Communities to Care.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Donate & More CTAs on Left + Standout Stat on Right -->
+      <div class="hero-full-bottom">
+        <div class="hero-full-actions">
+          <a href="donate.html" class="btn-hero-accent">Donate →</a>
+          <a href="alzheimers-disease.html" class="btn-hero-light">More →</a>
+        </div>
+
+        <div class="hero-full-stat">
+          <strong>60+</strong>
+          <span>Championing Seniors Aged 60 & Above</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 2: Centered Editorial Story & Two-Column Photo Showcase -->
+  <section class="editorial-story" id="about">
+    <div class="container">
+      <div class="editorial-story-header">
+        <!-- Minimal Warm Line-Art Emblem -->
+        <div class="editorial-emblem" aria-hidden="true">
+          <svg width="84" height="84" viewBox="0 0 84 84" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="42" cy="24" r="10"></circle>
+            <path d="M24 58c0-10 8-18 18-18s18 8 18 18"></path>
+            <path d="M18 46c4 6 10 10 24 10s20-4 24-10"></path>
+            <path d="M36 23c1.5-2 4.5-2 6 0 1.5-2 4.5-2 6 0 2 2.5-1 6.5-6 9.5-5-3-8-7-6-9.5z"></path>
+          </svg>
+        </div>
+
+        <h2>Because growing older should never mean growing invisible.</h2>
+
+        <div class="editorial-paragraphs">
+          <p>
+            Ageing should never mean losing one’s <strong>dignity, value, or right</strong> to experience love and compassionate care.
+          </p>
+          <p>
+            For older adults living with dementia, isolation, or neglect, <strong>everyday life can feel overwhelming.</strong>
+          </p>
+          <p>
+            At OlwillsTouch Care Foundation, caring is more than an act of kindness—it is our purpose, creating safe, welcoming spaces where seniors feel <u>respected, supported, and remembered.</u>
+          </p>
+        </div>
+      </div>
+
+      <!-- About Us in Its Own Centered Container -->
+      <div style="max-width: 760px; margin: 0 auto 44px; padding: 0 16px;">
+        <div class="vm-card" style="text-align: center; padding: 36px 32px;">
+          <span class="eyebrow">About Us</span>
+          <h3>Compassionate Care, Dignity & Purpose</h3>
+          <div class="editorial-paragraphs">
+            <p>
+              <strong>OlwillsTouch Care Foundation</strong> is a compassionate, community-focused organisation committed to improving the quality of life of older people, with particular attention to elderly individuals living with dementia and other age-related conditions.
+            </p>
+            <p>
+              We believe that ageing should never mean losing one’s dignity, value or right to experience love and compassionate care. Every older person deserves to feel respected, included, supported and remembered.
+            </p>
+            <p>
+              Our foundation exists to make a meaningful difference in the lives of elderly people, especially those who may be vulnerable, socially isolated, neglected or living with memory-related conditions.
+            </p>
+            <p>
+              Through compassionate care, community outreach, awareness initiatives and support programmes, we seek to create an environment where older people feel valued and families are encouraged and supported in their caregiving responsibilities.
+            </p>
+            <p>
+              <strong>At OlwillsTouch, caring is more than an act of kindness. It is our purpose.</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vision & Mission Cards -->
+      <div class="vision-mission-grid" style="max-width: 780px; margin: 0 auto 28px;">
+        <div class="vm-card">
+          <span class="eyebrow">Our Vision</span>
+          <h3>A Leading Champion for Elderly Dignity</h3>
+          <p>
+            To become a leading and trusted organisation championing the wellbeing, dignity, inclusion and quality of life of elderly people, particularly those living with dementia, across communities.
+          </p>
+        </div>
+
+        <div class="vm-card">
+          <span class="eyebrow">Our Mission</span>
+          <h3>Compassion, Advocacy & Belonging</h3>
+          <p>
+            To provide compassionate support, promote dementia awareness, advocate for the rights and dignity of older people, and create opportunities for elderly individuals to experience love, belonging and meaningful engagement.
+          </p>
+        </div>
+      </div>
+
+      <!-- Two-Column Rounded Photo Cards -->
+      <div class="story-photo-grid" style="max-width: 780px; margin: 0 auto;">
+        <div class="story-photo-card">
+          <img src="images/outreach-1.webp" alt="Elderly Outreach and Companionship at OlwillsTouch Care Foundation" />
+          <span>Elderly Outreach & Companionship</span>
+        </div>
+
+        <div class="story-photo-card">
+          <img src="images/outreach-2.webp" alt="Dementia Awareness and Family Support at OlwillsTouch Care Foundation" />
+          <span>Dementia Awareness & Family Support</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Five Areas of Focus -->
+  <section class="focus-showcase-section" id="focus-areas">
+    <div class="container">
+      <div class="focus-showcase-grid">
+
+        <!-- Left Column: Circular Framed Photo -->
+        <div class="focus-circle-wrap">
+          <div class="focus-circle-ring">
+            <!-- Drop your photo in images/focus-care.webp (or update the filename below) -->
+            <img
+              src="images/focus-care.webp"
+              alt="Alzheimer's and elderly care support at OlwillsTouch Care Foundation"
+              class="focus-circle-img"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="focus-circle-placeholder" style="display: none;">
+              <span>Photo Slot:<br />Elderly Care & Support</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Heading + 2-Column Expandable Checklist -->
+        <div class="focus-content-wrap">
+          <h2>Our Areas of Focus:</h2>
+
+          <div class="focus-checklist-grid">
+
+            <!-- Area 1 -->
+            <div class="focus-check-item" tabindex="0">
+              <div class="focus-check-header">
+                <span class="focus-check-icon" aria-hidden="true">✓</span>
+                <h3>Dementia Care and Awareness</h3>
+              </div>
+              <div class="focus-check-expand">
+                <div class="focus-check-summary">
+                  <ul class="focus-bullet-list">
+                    <li>Promoting understanding and awareness of dementia.</li>
+                    <li>Supporting elderly people living with dementia.</li>
+                    <li>Educating families and caregivers on dementia-related challenges.</li>
+                    <li>Encouraging patience, understanding and compassionate communication.</li>
+                    <li>Advocating against the stigma and discrimination associated with dementia.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Area 2 -->
+            <div class="focus-check-item" tabindex="0">
+              <div class="focus-check-header">
+                <span class="focus-check-icon" aria-hidden="true">✓</span>
+                <h3>Elderly Care and Wellbeing</h3>
+              </div>
+              <div class="focus-check-expand">
+                <div class="focus-check-summary">
+                  <ul class="focus-bullet-list">
+                    <li>Promoting the physical, emotional and social wellbeing of older people.</li>
+                    <li>Organising elderly engagement and social inclusion activities.</li>
+                    <li>Providing companionship and emotional support initiatives.</li>
+                    <li>Promoting healthy ageing and independent living where possible.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Area 3 -->
+            <div class="focus-check-item" tabindex="0">
+              <div class="focus-check-header">
+                <span class="focus-check-icon" aria-hidden="true">✓</span>
+                <h3>Community Outreach and Support</h3>
+              </div>
+              <div class="focus-check-expand">
+                <div class="focus-check-summary">
+                  <ul class="focus-bullet-list">
+                    <li>Visiting and supporting vulnerable elderly individuals.</li>
+                    <li>Organising community-based elderly care programmes.</li>
+                    <li>Providing food, essential items and other welfare support where resources permit.</li>
+                    <li>Celebrating elderly people and recognising their contributions to society.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Area 4 -->
+            <div class="focus-check-item" tabindex="0">
+              <div class="focus-check-header">
+                <span class="focus-check-icon" aria-hidden="true">✓</span>
+                <h3>Family and Caregiver Support</h3>
+              </div>
+              <div class="focus-check-expand">
+                <div class="focus-check-summary">
+                  <ul class="focus-bullet-list">
+                    <li>Raising awareness of the challenges associated with caring for elderly people.</li>
+                    <li>Providing educational resources for families and caregivers.</li>
+                    <li>Encouraging positive caregiving practices.</li>
+                    <li>Promoting supportive networks for families affected by dementia.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Area 5 -->
+            <div class="focus-check-item" tabindex="0">
+              <div class="focus-check-header">
+                <span class="focus-check-icon" aria-hidden="true">✓</span>
+                <h3>Advocacy and Education</h3>
+              </div>
+              <div class="focus-check-expand">
+                <div class="focus-check-summary">
+                  <ul class="focus-bullet-list">
+                    <li>Promoting the rights and welfare of older people.</li>
+                    <li>Encouraging communities to recognise and respond to the needs of elderly individuals.</li>
+                    <li>Collaborating with relevant organisations to improve elderly care and dementia awareness.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Support CTA Banner (Right Below Our Areas of Focus) -->
+  <section class="support-banner-section">
+    <div class="container">
+      <div class="support-banner-card">
+
+        <!-- Left: Heading & Dementia Support Message -->
+        <div class="support-banner-text">
+          <h2>You Want to Support Us?</h2>
+          <p>
+            Help us bring compassionate care, dementia awareness, and practical support to older adults—so no senior ever feels forgotten or left behind.
+          </p>
+        </div>
+
+        <!-- Middle-Right: Circular Donate CTA Button -->
+        <div class="support-banner-cta">
+          <a href="donate.html" class="donate-circle-btn" aria-label="Donate to OlwillsTouch Care Foundation">
+            <span>Donate</span>
+          </a>
+        </div>
+
+        <!-- Far-Right: Warm Heart-in-Hands Illustration -->
+        <div class="support-banner-art" aria-hidden="true">
+          <svg viewBox="0 0 220 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Subtle Radiating Lines -->
+            <line x1="42" y1="68" x2="26" y2="58" stroke="#D9C7B8" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
+            <line x1="36" y1="88" x2="18" y2="88" stroke="#D9C7B8" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
+            <line x1="178" y1="68" x2="194" y2="58" stroke="#D9C7B8" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
+            <line x1="184" y1="88" x2="202" y2="88" stroke="#D9C7B8" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
+
+            <!-- Head & Hair -->
+            <circle cx="110" cy="48" r="24" fill="#6E4E43"/>
+            <path d="M93 48C93 38.6 100.6 31 110 31C119.4 31 127 38.6 127 48V56C127 65.4 119.4 73 110 73C100.6 73 93 65.4 93 56V48Z" fill="#EFE4D8"/>
+            <path d="M92 49C92 36 100 26 113 26C124 26 131 34 131 45C124 41 117 40 108 42C102 43.5 96 46 92 49Z" fill="#5A3D33"/>
+            <!-- Calm Eyes & Gentle Smile -->
+            <path d="M101 50C102.5 51.8 105.5 51.8 107 50" stroke="#5A3D33" stroke-width="2" stroke-linecap="round"/>
+            <path d="M113 50C114.5 51.8 117.5 51.8 119 50" stroke="#5A3D33" stroke-width="2" stroke-linecap="round"/>
+            <path d="M106 59C108.5 61.5 112.5 61.5 115 59" stroke="#5A3D33" stroke-width="2" stroke-linecap="round"/>
+
+            <!-- Neck & Sweater Torso -->
+            <rect x="103" y="70" width="14" height="16" rx="6" fill="#E3D4C5"/>
+            <path d="M44 190C44 132 72 86 110 86C148 86 176 132 176 190H44Z" fill="#EFE4D8"/>
+
+            <!-- Glowing Heart in Center -->
+            <path d="M110 144C110 144 86 128.5 86 113.5C86 105.5 92.2 100 99.5 100C104.2 100 108.2 102.5 110 106.2C111.8 102.5 115.8 100 120.5 100C127.8 100 134 105.5 134 113.5C134 128.5 110 144 110 144Z" fill="#D9383A"/>
+
+            <!-- Embracing Arms & Hands -->
+            <path d="M52 162C62 134 78 124 94 128C101 130 104 136 101 142C97 149 82 152 68 168" fill="#E3D4C5" stroke="#5A3D33" stroke-width="2" stroke-linecap="round"/>
+            <path d="M168 162C158 134 142 124 126 128C119 130 116 136 119 142C123 149 138 152 152 168" fill="#E3D4C5" stroke="#5A3D33" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3B: Our Approach to Dementia & Who We Serve -->
+  <section class="section" id="approach">
+    <div class="container approach-split">
+      <div class="approach-box">
+        <span class="eyebrow">Our Approach to Dementia</span>
+        <p>
+          At OlwillsTouch Care Foundation, we understand that dementia affects more than memory. It can influence communication, behaviour, independence, relationships and everyday living.
+        </p>
+        <p>
+          We believe that people living with dementia are still individuals with feelings, histories, preferences and identities that deserve to be respected.
+        </p>
+        <p style="margin-bottom: 12px;"><strong>Our approach is built around:</strong></p>
+        <ul class="pill-checklist">
+          <li>Person-centred care.</li>
+          <li>Patience and compassionate communication.</li>
+          <li>Respect for individual choices and preferences.</li>
+          <li>Creating safe and supportive environments.</li>
+          <li>Encouraging meaningful activities and social interaction.</li>
+          <li>Supporting families and caregivers.</li>
+        </ul>
+      </div>
+
+      <div class="serve-box" id="who-we-serve">
+        <span class="eyebrow">Who We Serve</span>
+        <h3>Primary Beneficiaries</h3>
+        <ul class="serve-list">
+          <li>Older people aged 60 and above.</li>
+          <li>Elderly individuals living with dementia and Alzheimer’s disease.</li>
+          <li>Older people experiencing social isolation or neglect.</li>
+          <li>Vulnerable elderly people from disadvantaged communities.</li>
+          <li>Families and informal caregivers supporting loved ones with dementia.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3C: Our Core Values & Partnerships -->
+  <section class="section section-sand" id="values">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">What Guides Us</span>
+        <h2>Our Core Values</h2>
+        <p>At OlwillsTouch Care Foundation, every touch of kindness matters.</p>
+      </div>
+
+      <div class="values-grid">
+        <div class="value-item">
+          <h3>Compassion</h3>
+          <p>We approach every individual with kindness, patience, empathy and understanding.</p>
+        </div>
+        <div class="value-item">
+          <h3>Dignity & Respect</h3>
+          <p>We recognise the worth of every older person, regardless of age, health condition or circumstances.</p>
+        </div>
+        <div class="value-item">
+          <h3>Integrity</h3>
+          <p>We uphold honesty, transparency and accountability in all our activities.</p>
+        </div>
+        <div class="value-item">
+          <h3>Inclusion</h3>
+          <p>We believe elderly people deserve to remain valued members of their families and communities.</p>
+        </div>
+        <div class="value-item">
+          <h3>Excellence</h3>
+          <p>We strive to deliver meaningful, responsible and people-centred support.</p>
+        </div>
+        <div class="value-item">
+          <h3>Commitment</h3>
+          <p>We are dedicated to making a lasting positive difference in the lives of older people.</p>
+        </div>
+      </div>
+
+      <!-- Partnerships & Collaboration (Styled Like About Us) -->
+      <div style="max-width: 760px; margin: 44px auto 0; padding: 0 16px;">
+        <div class="vm-card" id="partners" style="text-align: center; padding: 36px 32px;">
+          <span class="eyebrow">Collective Responsibility</span>
+          <h3>Partnerships and Collaboration</h3>
+          <div class="editorial-paragraphs">
+            <p>
+              We recognise that improving elderly care requires collective responsibility.
+            </p>
+            <p style="margin-bottom: 10px;">
+              <strong>OlwillsTouch Care Foundation welcomes partnerships and collaborations with:</strong>
+            </p>
+            <ul style="display: inline-block; text-align: left; margin: 0 auto 16px; padding-left: 20px; list-style: disc;">
+              <li>Government agencies and local authorities.</li>
+              <li>Hospitals and healthcare professionals.</li>
+              <li>NGOs and charitable organisations.</li>
+              <li>Corporate organisations and socially responsible businesses.</li>
+              <li>Faith-based organisations.</li>
+              <li>Community leaders and volunteers.</li>
+              <li>Individuals and philanthropists.</li>
+            </ul>
+            <p style="margin-bottom: 0;">
+              Through these partnerships, we hope to expand our reach, strengthen our programmes and create sustainable solutions for elderly care.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Our Commitment & Slogan -->
+      <div style="max-width: 760px; margin: 28px auto 0; padding: 0 16px;">
+        <div class="vm-card" id="commitment" style="text-align: center; padding: 36px 32px;">
+          <span class="eyebrow">Our Promise</span>
+          <h3>Our Commitment</h3>
+          <div class="editorial-paragraphs">
+            <p>
+              We are committed to building communities where older people are not forgotten, where dementia is understood rather than feared, and where families are supported rather than judged.
+            </p>
+            <p>
+              We want every elderly person we reach to experience kindness, warmth, respect and a sense of belonging.
+            </p>
+          </div>
+
+          <div style="margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--border);">
+            <p style="font-weight: 700; letter-spacing: 0.04em; color: var(--accent); margin-bottom: 6px;">
+              SHARING LOVE. CARING FOR THE ELDERLY.
+            </p>
+            <p style="font-weight: 600; margin-bottom: 0;">
+              At OlwillsTouch Care Foundation, every touch of kindness matters.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team & Volunteers Directory -->
+  <section class="section" id="team">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Meet Our Team</span>
+        <h2>Our Board of Trustees</h2>
+        <p>Meet the dedicated individuals who provide leadership, guidance and oversight to OlwillsTouch Care Foundation, ensuring that we remain committed to our mission of spreading love and caring for the elderly.</p>
+      </div>
+
+      <div class="team-grid">
+        <div class="team-card" onclick="openBioDrawer(0)">
+          <div class="team-photo" style="overflow: hidden; padding: 0;">
+            <img
+              src="images/adeola-omolara-williams-2.jpg"
+              alt="Adeola Omolara Williams"
+              style="width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block;"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <span style="display: none; width: 100%; height: 100%; align-items: center; justify-content: center;">AW</span>
+          </div>
+          <span class="team-dept">Founder & Leadership</span>
+          <h3>Adeola Omolara Williams</h3>
+          <div class="team-role">Founder & Chairperson, Board of Trustees</div>
+          <span class="view-bio-link" aria-label="View profile of Adeola Omolara Williams">View Profile →</span>
+        </div>
+
+        <div class="team-card" onclick="openBioDrawer(1)">
+          <div class="team-photo" style="overflow: hidden; padding: 0;">
+            <img
+              src="images/taiwo-temilade-adepoju.jpg"
+              alt="Taiwo Temilade Adepoju"
+              style="width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block;"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <span style="display: none; width: 100%; height: 100%; align-items: center; justify-content: center;">TA</span>
+          </div>
+          <span class="team-dept">Board of Trustees</span>
+          <h3>Taiwo Temilade Adepoju</h3>
+          <div class="team-role">Trustee, Board of Trustees</div>
+          <span class="view-bio-link" aria-label="View profile of Taiwo Temilade Adepoju">View Profile →</span>
+        </div>
+
+        <div class="team-card" onclick="openBioDrawer(2)">
+          <div class="team-photo" style="overflow: hidden; padding: 0;">
+            <img
+              src="images/aderemi-mobolaji-williams.jpg"
+              alt="Aderemi Mobolaji Williams"
+              style="width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block;"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <span style="display: none; width: 100%; height: 100%; align-items: center; justify-content: center;">AMW</span>
+          </div>
+          <span class="team-dept">Board of Trustees</span>
+          <h3>Aderemi Mobolaji Williams</h3>
+          <div class="team-role">Trustee & Secretary, Board of Trustees</div>
+          <span class="view-bio-link" aria-label="View profile of Aderemi Mobolaji Williams">View Profile →</span>
+        </div>
+
+        <div class="team-card" onclick="openBioDrawer(3)">
+          <div class="team-photo" style="overflow: hidden; padding: 0;">
+            <img
+              src="images/adedayo-samuel-adekanye.jpg"
+              alt="Adedayo Samuel Adekanye"
+              style="width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block;"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <span style="display: none; width: 100%; height: 100%; align-items: center; justify-content: center;">AA</span>
+          </div>
+          <span class="team-dept">Board of Trustees</span>
+          <h3>Adedayo Samuel Adekanye</h3>
+          <div class="team-role">Trustee, Board of Trustees</div>
+          <span class="view-bio-link" aria-label="View profile of Adedayo Samuel Adekanye">View Profile →</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide-Over Team Bio Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeBioDrawer()"></div>
+  <aside class="bio-drawer" id="bioDrawer" aria-hidden="true">
+    <button class="drawer-close" onclick="closeBioDrawer()" aria-label="Close bio">×</button>
+    <div class="drawer-initials" id="drawerInitials">OT</div>
+    <h3 id="drawerName">Team Member Name</h3>
+    <span class="drawer-role" id="drawerRole">Role Title</span>
+    <div id="drawerBio">Full biography goes here.</div>
+  </aside>
+
+  <!-- Footer with Real OlwillsTouch Contact Info -->
+  <footer id="contact" class="ngo-footer">
+    <div class="container">
+      <div class="ngo-footer-grid">
+
+        <!-- Column 1: Brand, Mission & Socials -->
+        <div class="ngo-footer-col ngo-footer-brand-col">
+          <span class="footer-brand">OlwillsTouch Care Foundation</span>
+          <span class="ngo-footer-tagline">Sharing Love. Caring for the Elderly.</span>
+          <p class="ngo-footer-mission">
+            Dedicated to bringing companionship, dementia awareness, caregiver guidance, and practical welfare support to older adults aged 60 and above.
+          </p>
+          <div class="footer-socials" aria-label="Social Media Links">
+            <a
+              href="https://www.facebook.com/share/1MyWwnYZB1/?mibextid=wwXIfr"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-icon-link"
+              aria-label="Follow OlwillsTouch Care Foundation on Facebook"
+              title="Facebook"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/>
+              </svg>
+            </a>
+            <a
+              href="https://www.instagram.com/olwillstouchfoundation?bqrl=MWJ6NzZuZ254OHVreA%3D%3D&utm_source=qr"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-icon-link"
+              aria-label="Follow OlwillsTouch Care Foundation on Instagram"
+              title="Instagram"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/>
+              </svg>
+            </a>
+            <a
+              href="https://wa.me/2348038600400"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-icon-link whatsapp-link"
+              aria-label="Chat with OlwillsTouch Care Foundation on WhatsApp"
+              title="WhatsApp"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.25.69-1.44 1.32-1.99 1.4-.51.08-1.15.11-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.59.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.06 1.13 1.01 2.09 1.32 2.38 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.49.22.57.35.07.12.07.72-.18 1.41z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Column 2: Foundation Links -->
+        <div class="ngo-footer-col">
+          <h4>Foundation</h4>
+          <ul class="ngo-footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#about">About Us</a></li>
+            <li><a href="founder/founder-biography.html">Founder Memorial</a></li>
+            <li><a href="index.html#focus-areas">Our Focus Areas</a></li>
+            <li><a href="index.html#who-we-serve">Who We Serve</a></li>
+            <li><a href="index.html#partners">Partnerships</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Programmes & Resources -->
+        <div class="ngo-footer-col">
+          <h4>Our Work</h4>
+          <ul class="ngo-footer-links">
+            <li><a href="programmes.html">Programmes</a></li>
+            <li><a href="alzheimers-disease.html">Alzheimer&apos;s Disease</a></li>
+            <li><a href="Events.html">Events</a></li>
+            <li><a href="Resources.html">Resources</a></li>
+            <li><a href="Publicity.html">Publicity</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Contact & Donate CTA -->
+        <div class="ngo-footer-col">
+          <h4>Contact Us</h4>
+          <address class="ngo-footer-contact">
+            <div class="ngo-footer-contact-row">
+              <span class="ngo-footer-contact-label">Location</span>
+              <span>Coker Estate, Dalemo, Alakuko, Lagos State, Nigeria</span>
+            </div>
+            <div class="ngo-footer-contact-row">
+              <span class="ngo-footer-contact-label">Phone</span>
+              <a href="tel:+2348038600400">+234 803 860 0400</a>
+            </div>
+            <div class="ngo-footer-contact-row">
+              <span class="ngo-footer-contact-label">Email</span>
+              <a href="mailto:olwillstouchfoundation@gmail.com">olwillstouchfoundation@gmail.com</a>
+            </div>
+          </address>
+        </div>
+
+      </div>
+
+      <div class="ngo-footer-bottom">
+        <span>© 2026 OlwillsTouch Care Foundation. All rights reserved.</span>
+        <div class="ngo-footer-bottom-right">
+          <span>Lagos State, Nigeria</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

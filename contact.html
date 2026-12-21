@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | OlwillsTouch Care Foundation</title>
+
+  <!-- Google Fonts: Editorial Serif + Clean Geometric Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    if (localStorage.getItem('nexora-theme') === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      document.documentElement.style.colorScheme = 'dark';
+      document.documentElement.style.backgroundColor = '#0F1714';
+    }
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body id="top">
+
+  <!-- Main Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img
+          src="images/logo.svg.png"
+          alt="OlwillsTouch Care Foundation Logo"
+          class="brand-logo"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+        />
+        <span class="brand-mark" style="display: none;">O</span>
+        <span>OlwillsTouch Care Foundation</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#about">About Us</a></li>
+        <li class="has-dropdown">
+          <a href="founder/founder-biography.html" class="dropdown-trigger" aria-expanded="false">
+            Abraham Williams Memorial <span aria-hidden="true">▾</span>
+          </a>
+          <ul class="dropdown-menu">
+            <li><a href="founder/founder-biography.html">Abraham Williams' Biography</a></li>
+            <li><a href="founder/founder-biography.html#memorial-family">Condolences from Family</a></li>
+            <li><a href="founder/founder-biography.html#memorial-tributes">Tributes from Friends &amp; Colleagues</a></li>
+          </ul>
+        </li>
+        <li><a href="index.html#focus-areas">Our Focus</a></li>
+
+        <!-- Approach & Leadership Dropdown -->
+        <li class="has-dropdown">
+          <a href="index.html#approach" class="dropdown-trigger">Our Approach ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="index.html#approach">About Dementia</a></li>
+            <li><a href="index.html#who-we-serve">Who We Serve</a></li>
+            <li><a href="index.html#team">Our Team</a></li>
+          </ul>
+        </li>
+        <li><a href="programmes.html">Programmes</a></li>
+        <li class="collapsed-only-item"><a href="alzheimers-disease.html">Alzheimer's Disease</a></li>
+        <li class="collapsed-only-item"><a href="gallery.html">Gallery</a></li>
+        <li class="collapsed-only-item"><a href="Events.html">Events</a></li>
+        <li class="collapsed-only-item"><a href="Resources.html">Resources</a></li>
+        <li class="collapsed-only-item"><a href="Publicity.html">Publicity</a></li>
+
+        <!-- More Dropdown -->
+        <li class="has-dropdown">
+          <a href="#contact" class="dropdown-trigger">More ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="index.html#partners">Partnerships</a></li>
+            <li><a href="donate.html">Donate</a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">☾</button>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">
+          <span class="menu-line line-top"></span>
+          <span class="menu-line line-mid"></span>
+          <span class="menu-line line-bot"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="contact-page" id="contactPageRoot">
+
+    <!-- Contact Hero — Matching donate.html Espresso-Cocoa Banner Style -->
+    <section class="donate-hero-section contact-hero-section">
+      <div class="container">
+        <div class="support-banner-card donate-hero-card contact-hero-card">
+          <div class="support-banner-text">
+            <span class="donate-eyebrow-light">Get in Touch · Lagos State, Nigeria</span>
+            <h1>Send Us a Message</h1>
+            <p>
+              Have a question about our elderly care outreach, volunteering, dementia support awareness, or partnerships? Write directly to our team below—no email app needed.
+            </p>
+            <div class="donate-hero-links">
+              <a href="index.html" class="donate-ghost-link">← Back to Home</a>
+            </div>
+          </div>
+
+          <!-- Warm Envelope-and-Heart Illustration (matching donate.html palette) -->
+          <div class="support-banner-art contact-hero-art" aria-hidden="true">
+            <svg viewBox="0 0 220 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <line x1="36" y1="62" x2="20" y2="52" stroke="#D9C7B8" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
+              <line x1="30" y1="84" x2="12" y2="84" stroke="#D9C7B8" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
+              <line x1="184" y1="62" x2="200" y2="52" stroke="#D9C7B8" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
+              <line x1="190" y1="84" x2="208" y2="84" stroke="#D9C7B8" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
+
+              <!-- Warm floating letter sheet -->
+              <rect x="64" y="34" width="92" height="96" rx="10" fill="#F6F3EE" stroke="#5A3D33" stroke-width="2"/>
+              <line x1="80" y1="54" x2="140" y2="54" stroke="#D9C7B8" stroke-width="3" stroke-linecap="round"/>
+              <line x1="80" y1="67" x2="126" y2="67" stroke="#D9C7B8" stroke-width="3" stroke-linecap="round"/>
+              <!-- Small heart emblem on letter -->
+              <path d="M110 99C110 99 95 89.2 95 80.2C95 75.2 98.9 72 103.3 72C106.2 72 108.8 73.5 110 75.8C111.2 73.5 113.8 72 116.7 72C121.1 72 125 75.2 125 80.2C125 89.2 110 99 110 99Z" fill="#D9383A"/>
+
+              <!-- Envelope back & sides -->
+              <rect x="38" y="88" width="144" height="102" rx="14" fill="#EFE4D8" stroke="#5A3D33" stroke-width="2"/>
+              <path d="M40 94L110 144L180 94" stroke="#C9B29F" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M38 176L94 134" stroke="#C9B29F" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M182 176L126 134" stroke="#C9B29F" stroke-width="2.2" stroke-linecap="round"/>
+
+              <!-- Wax terracotta seal -->
+              <circle cx="110" cy="142" r="14" fill="#D45D27"/>
+              <circle cx="110" cy="142" r="9.5" stroke="#F6F3EE" stroke-width="1.5" opacity="0.8"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Two-Column Inline Contact Workspace -->
+    <section class="section contact-main-section" id="contact-form-section">
+      <div class="container">
+        <div class="section-header contact-options-header">
+          <span class="eyebrow">Direct Message</span>
+          <h2>Reach OlwillsTouch Care Foundation</h2>
+          <p>Fill out the form below to send your enquiry straight to our team, or use any of our direct contact channels beside it.</p>
+        </div>
+
+        <div class="contact-layout-grid">
+
+          <!-- Left Column: Inline Contact Form Card -->
+          <div class="contact-panel-light">
+            <form id="inlineContactForm" class="contact-form" novalidate>
+              <!-- Hidden honeypot anti-spam field -->
+              <div class="contact-honeypot" aria-hidden="true">
+                <label for="contactGotcha">Leave this field empty</label>
+                <input
+                  type="text"
+                  id="contactGotcha"
+                  name="_gotcha"
+                  tabindex="-1"
+                  autocomplete="off"
+                />
+              </div>
+
+              <div class="contact-field-row">
+                <div class="contact-field">
+                  <label for="contactFullName" class="contact-label">
+                    Full Name <span class="contact-req" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="contactFullName"
+                    name="fullName"
+                    class="contact-input"
+                    placeholder="e.g. Adebayo Okafor"
+                    maxlength="120"
+                    autocomplete="name"
+                    required
+                  />
+                  <span class="contact-field-error" id="errFullName" aria-live="polite"></span>
+                </div>
+
+                <div class="contact-field">
+                  <label for="contactEmail" class="contact-label">
+                    Email Address <span class="contact-req" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="email"
+                    id="contactEmail"
+                    name="email"
+                    class="contact-input"
+                    placeholder="you@example.com"
+                    maxlength="160"
+                    autocomplete="email"
+                    required
+                  />
+                  <span class="contact-field-error" id="errEmail" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="contact-field-row">
+                <div class="contact-field">
+                  <label for="contactPhone" class="contact-label">
+                    Phone Number <span class="contact-opt">(optional)</span>
+                  </label>
+                  <input
+                    type="tel"
+                    id="contactPhone"
+                    name="phone"
+                    class="contact-input"
+                    placeholder="+234 800 000 0000"
+                    maxlength="40"
+                    autocomplete="tel"
+                  />
+                  <span class="contact-field-error" id="errPhone" aria-live="polite"></span>
+                </div>
+
+                <div class="contact-field">
+                  <label for="contactEnquiryType" class="contact-label">
+                    Enquiry Type <span class="contact-req" aria-hidden="true">*</span>
+                  </label>
+                  <select id="contactEnquiryType" name="enquiryType" class="contact-input contact-select" required>
+                    <option value="General Enquiry">General Enquiry</option>
+                    <option value="Volunteer / Outreach">Volunteer / Outreach</option>
+                    <option value="Dementia Support">Dementia Support</option>
+                    <option value="Partnerships">Partnerships</option>
+                  </select>
+                  <span class="contact-field-error" id="errEnquiryType" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="contact-field">
+                <label for="contactMessage" class="contact-label">
+                  Message <span class="contact-req" aria-hidden="true">*</span>
+                </label>
+                <textarea
+                  id="contactMessage"
+                  name="message"
+                  class="contact-input contact-textarea"
+                  rows="5"
+                  maxlength="4000"
+                  placeholder="How can we help, or how would you like to get involved?"
+                  required
+                ></textarea>
+                <span class="contact-field-error" id="errMessage" aria-live="polite"></span>
+              </div>
+
+              <button type="submit" id="contactSubmitBtn" class="contact-submit-btn">
+                <span class="contact-submit-spinner" aria-hidden="true"></span>
+                <span id="contactSubmitLabel">Send Message →</span>
+              </button>
+
+              <div id="contactStatusBanner" class="contact-status-banner" role="status" aria-live="polite" hidden></div>
+
+              <p class="contact-privacy-note">
+                For general enquiries and outreach only—please do not submit sensitive medical records.
+              </p>
+            </form>
+          </div>
+
+          <!-- Right Column: Deep Espresso Direct Contact Card -->
+          <aside class="donate-panel-cocoa contact-info-card">
+            <div class="donate-card-top">
+              <span class="donate-eyebrow-light">Other Ways to Reach Us</span>
+              <h3 class="donate-card-heading">Direct Contact Details</h3>
+              <p class="donate-card-subtext">
+                Prefer to speak with someone directly or copy our email address? Reach our team in Alakuko, Lagos State using the details below.
+              </p>
+
+              <div class="donate-bank-details contact-direct-list">
+                <div class="donate-bank-row">
+                  <span class="donate-bank-label">Phone</span>
+                  <div class="donate-bank-value-line">
+                    <a href="tel:+2348038600400" class="donate-bank-value contact-card-link">+234 803 860 0400</a>
+                    <button
+                      type="button"
+                      class="donate-copy-btn contact-copy-btn"
+                      data-copy-text="+2348038600400"
+                      aria-label="Copy phone number"
+                    >
+                      Copy
+                    </button>
+                  </div>
+                </div>
+
+                <div class="donate-bank-row donate-bank-row-featured">
+                  <span class="donate-bank-label">Email</span>
+                  <div class="donate-bank-value-line">
+                    <span class="donate-bank-value contact-email-display">olwillstouchfoundation@gmail.com</span>
+                    <button
+                      type="button"
+                      class="donate-copy-btn donate-copy-btn-primary contact-copy-btn"
+                      data-copy-text="olwillstouchfoundation@gmail.com"
+                      aria-label="Copy email address"
+                    >
+                      Copy
+                    </button>
+                  </div>
+                </div>
+
+                <div class="donate-bank-row">
+                  <span class="donate-bank-label">Location</span>
+                  <span class="donate-bank-value contact-location-value">Coker Estate, Dalemo, Alakuko, Lagos State, Nigeria</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="donate-bank-footer">
+              <div class="donate-summary-actions">
+                <a
+                  href="https://wa.me/2348038600400"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="donate-parchment-btn donate-btn-block"
+                >
+                  <span>Chat on WhatsApp →</span>
+                </a>
+              </div>
+
+              <div class="contact-card-socials">
+                <span>Follow our outreach</span>
+                <div class="footer-socials" aria-label="Social Media Links">
+                  <a
+                    href="https://www.facebook.com/share/1MyWwnYZB1/?mibextid=wwXIfr"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="social-icon-link contact-card-social-link"
+                    aria-label="Follow OlwillsTouch Care Foundation on Facebook"
+                    title="Facebook"
+                  >
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                      <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/>
+                    </svg>
+                  </a>
+                  <a
+                    href="https://www.instagram.com/olwillstouchfoundation?bqrl=MWJ6NzZuZ254OHVreA%3D%3D&utm_source=qr"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="social-icon-link contact-card-social-link"
+                    aria-label="Follow OlwillsTouch Care Foundation on Instagram"
+                    title="Instagram"
+                  >
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                      <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Standard 4-Column NGO Footer -->
+  <footer id="contact" class="ngo-footer">
+    <div class="container">
+      <div class="ngo-footer-grid">
+
+        <!-- Column 1: Brand, Mission & Socials -->
+        <div class="ngo-footer-col ngo-footer-brand-col">
+          <span class="footer-brand">OlwillsTouch Care Foundation</span>
+          <span class="ngo-footer-tagline">Sharing Love. Caring for the Elderly.</span>
+          <p class="ngo-footer-mission">
+            Dedicated to bringing companionship, dementia awareness, caregiver guidance, and practical welfare support to older adults aged 60 and above.
+          </p>
+          <div class="footer-socials" aria-label="Social Media Links">
+            <a
+              href="https://www.facebook.com/share/1MyWwnYZB1/?mibextid=wwXIfr"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-icon-link"
+              aria-label="Follow OlwillsTouch Care Foundation on Facebook"
+              title="Facebook"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/>
+              </svg>
+            </a>
+            <a
+              href="https://www.instagram.com/olwillstouchfoundation?bqrl=MWJ6NzZuZ254OHVreA%3D%3D&utm_source=qr"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-icon-link"
+              aria-label="Follow OlwillsTouch Care Foundation on Instagram"
+              title="Instagram"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/>
+              </svg>
+            </a>
+            <a
+              href="https://wa.me/2348038600400"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-icon-link whatsapp-link"
+              aria-label="Chat with OlwillsTouch Care Foundation on WhatsApp"
+              title="WhatsApp"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.25.69-1.44 1.32-1.99 1.4-.51.08-1.15.11-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.59.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.06 1.13 1.01 2.09 1.32 2.38 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.49.22.57.35.07.12.07.72-.18 1.41z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Column 2: Foundation Links -->
+        <div class="ngo-footer-col">
+          <h4>Foundation</h4>
+          <ul class="ngo-footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#about">About Us</a></li>
+            <li><a href="founder/founder-biography.html">Founder Memorial</a></li>
+            <li><a href="index.html#focus-areas">Our Focus Areas</a></li>
+            <li><a href="index.html#who-we-serve">Who We Serve</a></li>
+            <li><a href="index.html#partners">Partnerships</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Programmes & Resources -->
+        <div class="ngo-footer-col">
+          <h4>Our Work</h4>
+          <ul class="ngo-footer-links">
+            <li><a href="programmes.html">Programmes</a></li>
+            <li><a href="alzheimers-disease.html">Alzheimer&apos;s Disease</a></li>
+            <li><a href="Events.html">Events</a></li>
+            <li><a href="Resources.html">Resources</a></li>
+            <li><a href="Publicity.html">Publicity</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Contact & Donate CTA -->
+        <div class="ngo-footer-col">
+          <h4>Contact Us</h4>
+          <address class="ngo-footer-contact">
+            <div class="ngo-footer-contact-row">
+              <span class="ngo-footer-contact-label">Location</span>
+              <span>Coker Estate, Dalemo, Alakuko, Lagos State, Nigeria</span>
+            </div>
+            <div class="ngo-footer-contact-row">
+              <span class="ngo-footer-contact-label">Phone</span>
+              <a href="tel:+2348038600400">+234 803 860 0400</a>
+            </div>
+            <div class="ngo-footer-contact-row">
+              <span class="ngo-footer-contact-label">Email</span>
+              <a href="#contact-form-section">olwillstouchfoundation@gmail.com</a>
+            </div>
+          </address>
+        </div>
+
+      </div>
+
+      <div class="ngo-footer-bottom">
+        <span>© 2026 OlwillsTouch Care Foundation. All rights reserved.</span>
+        <div class="ngo-footer-bottom-right">
+          <span>Lagos State, Nigeria</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
