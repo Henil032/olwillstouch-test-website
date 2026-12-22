@@ -583,7 +583,7 @@ function openBioDrawer(index) {
   bioDrawer.setAttribute('aria-hidden', 'false');
 }
 
-// 4. Event Details Drawer (on Events.html)
+// 4. Event Details Drawer (on events.html)
 const eventReports = [
   {
     date: "June 16, 2022",
@@ -2587,5 +2587,151 @@ if (focusItems.length > 0) {
 
   if (!bindScrollGuard()) {
     document.addEventListener('DOMContentLoaded', bindScrollGuard, { once: true });
+  }
+})();
+
+
+// =========================================================================
+// 15. Safe Link Prefetching, Bio-Open Contact Hide & Smooth Bio Drawer State
+// =========================================================================
+(() => {
+  // A. Lightweight internal .html link prefetching (NO prerender — keeps animations fresh)
+  const prefetched = new Set();
+
+  const shouldPrefetch = (link) => {
+    if (!link || link.hasAttribute('download') || link.target === '_blank') return null;
+    const rawHref = link.getAttribute('href');
+    if (
+      !rawHref ||
+      rawHref.startsWith('#') ||
+      rawHref.startsWith('mailto:') ||
+      rawHref.startsWith('tel:') ||
+      rawHref.startsWith('javascript:')
+    ) {
+      return null;
+    }
+
+    let url;
+    try {
+      url = new URL(rawHref, window.location.href);
+    } catch {
+      return null;
+    }
+
+    if (url.origin !== window.location.origin) return null;
+    if (/send-email\.php/i.test(url.pathname)) return null;
+    if (!/\.html?$/i.test(url.pathname)) return null;
+    if (url.pathname === window.location.pathname) return null;
+
+    // Strip hash for clean single prefetch per document
+    url.hash = '';
+    return url.href;
+  };
+
+  const prefetchFromEvent = (e) => {
+    const target = e.target && e.target.nodeType === 1 ? e.target : null;
+    const link = target ? target.closest('a[href]') : null;
+    const href = shouldPrefetch(link);
+    if (!href || prefetched.has(href)) return;
+
+    prefetched.add(href);
+    const hint = document.createElement('link');
+    hint.rel = 'prefetch';
+    hint.href = href;
+    document.head.appendChild(hint);
+  };
+
+  document.addEventListener('mouseover', prefetchFromEvent, { passive: true });
+  document.addEventListener('touchstart', prefetchFromEvent, { passive: true });
+
+  // B. Hide floating Contact Us widget & close #contactPopup whenever #bioDrawer is open
+  //    plus coordinate smooth closing exit before removing body.ot-bio-open
+  const initBioLifecycle = () => {
+    const drawer = document.getElementById('bioDrawer');
+    if (!drawer || drawer.dataset.otBioLifecycleBound === 'true') return Boolean(drawer);
+    drawer.dataset.otBioLifecycleBound = 'true';
+
+    const prefersReducedMotion =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let closeTimer = null;
+    let lastIsOpen = null;
+
+    const closeContactPopupCleanly = () => {
+      const popup = document.getElementById('contactPopup');
+      const widgetBtn = document.getElementById('contactWidgetBtn');
+      if (popup) {
+        if (popup.classList.contains('open')) popup.classList.remove('open');
+        if (popup.getAttribute('aria-hidden') !== 'true') popup.setAttribute('aria-hidden', 'true');
+      }
+      if (widgetBtn && widgetBtn.getAttribute('aria-expanded') !== 'false') {
+        widgetBtn.setAttribute('aria-expanded', 'false');
+      }
+    };
+
+    const setClosingClass = (active) => {
+      if (active && !drawer.classList.contains('is-closing')) {
+        drawer.classList.add('is-closing');
+      } else if (!active && drawer.classList.contains('is-closing')) {
+        drawer.classList.remove('is-closing');
+      }
+    };
+
+    const syncBioState = (force = false) => {
+      const isOpen = drawer.classList.contains('open');
+      if (!force && isOpen === lastIsOpen) return;
+      lastIsOpen = isOpen;
+
+      if (isOpen) {
+        if (closeTimer !== null) {
+          window.clearTimeout(closeTimer);
+          closeTimer = null;
+        }
+        setClosingClass(false);
+        if (drawer.getAttribute('aria-hidden') !== 'false') drawer.setAttribute('aria-hidden', 'false');
+        if (!document.body.classList.contains('ot-bio-open')) document.body.classList.add('ot-bio-open');
+        closeContactPopupCleanly();
+        return;
+      }
+
+      // Closing path: let exit transition finish cleanly before releasing body.ot-bio-open
+      if (drawer.getAttribute('aria-hidden') !== 'true') drawer.setAttribute('aria-hidden', 'true');
+      if (prefersReducedMotion || !document.body.classList.contains('ot-bio-open')) {
+        setClosingClass(false);
+        if (document.body.classList.contains('ot-bio-open')) document.body.classList.remove('ot-bio-open');
+        return;
+      }
+
+      if (closeTimer !== null) window.clearTimeout(closeTimer);
+      setClosingClass(true);
+
+      // Timeout fallback guarantees Contact Us button always restores cleanly even after rapid toggles
+      closeTimer = window.setTimeout(() => {
+        closeTimer = null;
+        if (!drawer.classList.contains('open')) {
+          setClosingClass(false);
+          if (document.body.classList.contains('ot-bio-open')) document.body.classList.remove('ot-bio-open');
+        }
+      }, 280);
+    };
+
+    // Initial sync BEFORE observing so startup never queues self-triggered mutations
+    syncBioState(true);
+
+    // Only react when the 'open' class actually flips — never on is-closing / bio-swiping / bio-snap
+    if ('MutationObserver' in window) {
+      const bioObserver = new MutationObserver(() => {
+        if (drawer.classList.contains('open') !== lastIsOpen) {
+          syncBioState();
+        }
+      });
+      bioObserver.observe(drawer, { attributes: true, attributeFilter: ['class'] });
+    }
+
+    return true;
+  };
+
+  if (!initBioLifecycle()) {
+    document.addEventListener('DOMContentLoaded', initBioLifecycle, { once: true });
   }
 })();

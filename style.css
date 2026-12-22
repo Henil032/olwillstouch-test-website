@@ -6179,3 +6179,379 @@ body.ot-programmes-slides .prog-slide.is-settled:hover {
     margin-top: 6px;
   }
 }
+
+
+/* =========================================================================
+   22. VIEW TRANSITIONS, TAP POLISH, BIO-OPEN CONTACT HIDE & BIO DRAWER MOTION
+   (Calm cross-page fade, removes mobile blue tap overlay, hides Contact Us
+    while a team bio is open, and smoothly animates #bioDrawer open & close)
+   ========================================================================= */
+
+/* Mobile blue tap-highlight removal (preserves keyboard :focus-visible rings) */
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Native CSS Cross-Page View Transitions (calm 0.22s fade) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root) {
+    animation: otViewFadeOut 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  ::view-transition-new(root) {
+    animation: otViewFadeIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes otViewFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes otViewFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Smoothly hide floating Contact Us trigger & #contactPopup while any team bio is open */
+#contactWidgetBtn,
+.contact-widget-btn {
+  transition:
+    opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s,
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+body.ot-bio-open #contactWidgetBtn,
+body.ot-bio-open .contact-widget-btn {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition:
+    opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.22s !important;
+}
+
+body.ot-bio-open #contactPopup {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Smooth open & close transitions for #drawerBackdrop and #bioDrawer */
+#drawerBackdrop,
+.drawer-backdrop {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.26s;
+}
+
+#drawerBackdrop.open,
+.drawer-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s;
+}
+
+#bioDrawer {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(100%, 0, 0);
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  transition:
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.26s,
+    box-shadow 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+#bioDrawer.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s,
+    box-shadow 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Keep swipe-right drag gesture instant when actively dragging */
+#bioDrawer.bio-swiping {
+  transition: none !important;
+  visibility: visible !important;
+}
+
+/* Respect accessibility preferences immediately */
+@media (prefers-reduced-motion: reduce) {
+  #drawerBackdrop,
+  .drawer-backdrop,
+  #drawerBackdrop.open,
+  .drawer-backdrop.open,
+  #bioDrawer,
+  #bioDrawer.open,
+  #contactWidgetBtn,
+  .contact-widget-btn,
+  body.ot-bio-open #contactWidgetBtn,
+  body.ot-bio-open .contact-widget-btn {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+
+/* =========================================================================
+   23. GALLERY PAGE & SIMPLIFIED 2-COLUMN FOOTER LAYOUT
+   (Matches existing palette, typography, rounded corners, dark mode,
+    and calm ease-out transitions; zero global user-select locks)
+   ========================================================================= */
+
+/* --- Gallery Page Layout & Cards --- */
+.gallery-section {
+  background: var(--bg-sand);
+}
+
+.gallery-inline-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.86em;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(212, 93, 39, 0.1);
+  color: var(--accent);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+.gallery-slot-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.24s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gallery-slot-card:hover {
+  transform: translate3d(0, -4px, 0);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-lg);
+}
+
+.gallery-slot-frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  background: linear-gradient(155deg, var(--bg-sand) 0%, #DFD3C3 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.gallery-slot-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gallery-slot-card:hover .gallery-slot-frame img {
+  transform: scale(1.04);
+}
+
+.gallery-slot-icon {
+  opacity: 0.72;
+  color: var(--accent);
+}
+
+.gallery-slot-hint {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.gallery-slot-meta {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  padding: 20px 22px 22px;
+}
+
+.gallery-slot-tag {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.gallery-slot-meta h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.18rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text-dark);
+  margin: 0 0 8px;
+}
+
+.gallery-slot-caption {
+  font-size: 0.92rem;
+  line-height: 1.62;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.gallery-cta-banner {
+  margin-top: 44px;
+}
+
+.gallery-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+[data-theme="dark"] .gallery-slot-frame {
+  background: linear-gradient(155deg, #1E2E27 0%, #15211C 100%);
+}
+
+[data-theme="dark"] .gallery-slot-card {
+  background: var(--bg-white);
+  border-color: var(--border);
+}
+
+[data-theme="dark"] .gallery-inline-code {
+  background: rgba(212, 93, 39, 0.18);
+  color: #F6D8C8;
+}
+
+@media (max-width: 980px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .gallery-cta-actions {
+    width: 100%;
+  }
+
+  .gallery-cta-actions > a {
+    flex: 1 1 auto;
+    text-align: center;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-slot-card,
+  .gallery-slot-frame img {
+    transition: none !important;
+  }
+}
+
+/* --- Simplified 2-Column Footer (Balanced Without Navigation Menu Columns) --- */
+footer#contact.ngo-footer .ngo-footer-grid.ngo-footer-grid--simple {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.95fr);
+  gap: 40px 64px;
+  align-items: start;
+  padding-bottom: 40px;
+}
+
+footer#contact.ngo-footer .ngo-footer-grid--simple .ngo-footer-mission {
+  max-width: 46ch;
+}
+
+footer#contact.ngo-footer .ngo-footer-grid--simple .ngo-footer-contact-col {
+  justify-self: end;
+  width: 100%;
+  max-width: 380px;
+}
+
+footer#contact.ngo-footer .ngo-footer-grid--simple .ngo-footer-contact {
+  margin: 0;
+  gap: 14px;
+}
+
+footer#contact.ngo-footer .ngo-footer-bottom {
+  padding-top: 24px;
+  row-gap: 10px;
+}
+
+@media (max-width: 900px) {
+  footer#contact.ngo-footer .ngo-footer-grid.ngo-footer-grid--simple {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 36px;
+  }
+
+  footer#contact.ngo-footer .ngo-footer-grid--simple .ngo-footer-contact-col {
+    justify-self: start;
+    max-width: none;
+  }
+}
+
+@media (max-width: 640px) {
+  footer#contact.ngo-footer .ngo-footer-grid.ngo-footer-grid--simple {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-bottom: 30px;
+  }
+
+  footer#contact.ngo-footer .ngo-footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: 20px;
+  }
+}
