@@ -8,7 +8,8 @@
   <!-- Google Fonts: Editorial Serif + Clean Geometric Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" /></noscript>
   <script>
     if (localStorage.getItem('nexora-theme') === 'dark') {
       document.documentElement.setAttribute('data-theme', 'dark');
@@ -17,9 +18,35 @@
     }
   </script>
   <style>
-    html { background-color: #F5EFE6; }
-    html[data-theme="dark"] { background-color: #0F1714; }
+    html, body { background-color: #F5EFE6; }
+    html[data-theme="dark"], html[data-theme="dark"] body { background-color: #0F1714; }
   </style>
+  <script type="speculationrules">
+  {
+    "prefetch": [
+      {
+        "where": {
+          "and": [
+            { "href_matches": "/*" },
+            { "not": { "selector_matches": "[target='_blank'], [download], [href^='#'], [href^='mailto:'], [href^='tel:'], [href$='.php'], [href*='#']" } }
+          ]
+        },
+        "eagerness": "moderate"
+      }
+    ],
+    "prerender": [
+      {
+        "where": {
+          "and": [
+            { "href_matches": "/*" },
+            { "not": { "selector_matches": "[target='_blank'], [download], [href^='#'], [href^='mailto:'], [href^='tel:'], [href$='.php'], [href*='#'], [href*='tributes.html']" } }
+          ]
+        },
+        "eagerness": "moderate"
+      }
+    ]
+  }
+  </script>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body id="top">
@@ -116,123 +143,238 @@
           </p>
         </div>
 
-        <div class="gallery-grid" aria-label="OlwillsTouch Care Foundation Gallery">
+        <div class="gallery-groups">
 
-          <!-- Photo 1 -->
-          <article class="gallery-slot-card">
-            <div class="gallery-slot-frame">
-              <img
-                src="images/gallery-1.jpg"
-                alt="OlwillsTouch Care Foundation gallery photo 1"
-                decoding="async"
-                onerror="this.style.opacity='0';"
-              />
+          <!-- Group Container 1: Outreach to Communities (6 Photos) -->
+          <section class="gallery-group" aria-labelledby="galleryGroup1Title">
+            <div class="gallery-group__header">
+              <h3 id="galleryGroup1Title" class="gallery-group__title">OlwillsTouch Care Foundation Team on an Outreach to Communities</h3>
             </div>
-          </article>
 
-          <!-- Photo 2 -->
-          <article class="gallery-slot-card">
-            <div class="gallery-slot-frame">
-              <img
-                src="images/gallery-2.jpg"
-                alt="OlwillsTouch Care Foundation gallery photo 2"
-                loading="lazy"
-                decoding="async"
-                onerror="this.style.opacity='0';"
-              />
-            </div>
-          </article>
+            <div class="gallery-group__grid" aria-label="OlwillsTouch Care Foundation Team on an Outreach to Communities">
 
-          <!-- Photo 3 -->
-          <article class="gallery-slot-card">
-            <div class="gallery-slot-frame">
-              <img
-                src="images/gallery-3.jpg"
-                alt="OlwillsTouch Care Foundation gallery photo 3"
-                loading="lazy"
-                decoding="async"
-                onerror="this.style.opacity='0';"
-              />
-            </div>
-          </article>
+              <!-- Photo 1 -->
+              <article class="gallery-slot-card">
+                <div class="gallery-slot-frame">
+                  <img
+                    src="images/gallery-1.jpg"
+                    alt="OlwillsTouch Care Foundation gallery photo 1"
+                    decoding="async"
+                    onerror="this.style.opacity='0';"
+                  />
+                </div>
+              </article>
 
-          <!-- Photo 4 -->
-          <article class="gallery-slot-card">
-            <div class="gallery-slot-frame">
-              <img
-                src="images/gallery-4.jpg"
-                alt="OlwillsTouch Care Foundation gallery photo 4"
-                loading="lazy"
-                decoding="async"
-                onerror="this.style.opacity='0';"
-              />
-            </div>
-          </article>
+              <!-- Photo 2 -->
+              <article class="gallery-slot-card">
+                <div class="gallery-slot-frame">
+                  <img
+                    src="images/gallery-2.jpg"
+                    alt="OlwillsTouch Care Foundation gallery photo 2"
+                    loading="lazy"
+                    decoding="async"
+                    onerror="this.style.opacity='0';"
+                  />
+                </div>
+              </article>
 
-          <!-- Photo 5 -->
-          <article class="gallery-slot-card">
-            <div class="gallery-slot-frame">
-              <img
-                src="images/gallery-5.jpg"
-                alt="OlwillsTouch Care Foundation gallery photo 5"
-                loading="lazy"
-                decoding="async"
-                onerror="this.style.opacity='0';"
-              />
-            </div>
-          </article>
+              <!-- Photo 3 -->
+              <article class="gallery-slot-card">
+                <div class="gallery-slot-frame">
+                  <img
+                    src="images/gallery-3.jpg"
+                    alt="OlwillsTouch Care Foundation gallery photo 3"
+                    loading="lazy"
+                    decoding="async"
+                    onerror="this.style.opacity='0';"
+                  />
+                </div>
+              </article>
 
-          <!-- Photo 6 -->
-          <article class="gallery-slot-card">
-            <div class="gallery-slot-frame">
-              <img
-                src="images/gallery-6.jpg"
-                alt="OlwillsTouch Care Foundation gallery photo 6"
-                loading="lazy"
-                decoding="async"
-                onerror="this.style.opacity='0';"
-              />
-            </div>
-          </article>
+              <!-- Photo 4 -->
+              <article class="gallery-slot-card">
+                <div class="gallery-slot-frame">
+                  <img
+                    src="images/gallery-4.jpg"
+                    alt="OlwillsTouch Care Foundation gallery photo 4"
+                    loading="lazy"
+                    decoding="async"
+                    onerror="this.style.opacity='0';"
+                  />
+                </div>
+              </article>
 
-          <!-- Photo 7 -->
-          <article class="gallery-slot-card">
-            <div class="gallery-slot-frame">
-              <img
-                src="images/gallery-7.jpg"
-                alt="OlwillsTouch Care Foundation gallery photo 7"
-                loading="lazy"
-                decoding="async"
-                onerror="this.style.opacity='0';"
-              />
-            </div>
-          </article>
+              <!-- Photo 5 -->
+              <article class="gallery-slot-card">
+                <div class="gallery-slot-frame">
+                  <img
+                    src="images/gallery-5.jpg"
+                    alt="OlwillsTouch Care Foundation gallery photo 5"
+                    loading="lazy"
+                    decoding="async"
+                    onerror="this.style.opacity='0';"
+                  />
+                </div>
+              </article>
 
-          <!-- Photo 8 -->
-          <article class="gallery-slot-card">
-            <div class="gallery-slot-frame">
-              <img
-                src="images/gallery-8.jpg"
-                alt="OlwillsTouch Care Foundation gallery photo 8"
-                loading="lazy"
-                decoding="async"
-                onerror="this.style.opacity='0';"
-              />
-            </div>
-          </article>
+              <!-- Photo 6 -->
+              <article class="gallery-slot-card">
+                <div class="gallery-slot-frame">
+                  <img
+                    src="images/gallery-6.jpg"
+                    alt="OlwillsTouch Care Foundation gallery photo 6"
+                    loading="lazy"
+                    decoding="async"
+                    onerror="this.style.opacity='0';"
+                  />
+                </div>
+              </article>
 
-          <!-- Photo 9 -->
-          <article class="gallery-slot-card">
-            <div class="gallery-slot-frame">
-              <img
-                src="images/gallery-9.jpg"
-                alt="OlwillsTouch Care Foundation gallery photo 9"
-                loading="lazy"
-                decoding="async"
-                onerror="this.style.opacity='0';"
-              />
+              <!-- Photo 10 -->
+              <article class="gallery-slot-card">
+                <div class="gallery-slot-frame">
+                  <img
+                    src="images/gallery-10.jpg"
+                    alt="OlwillsTouch Care Foundation gallery photo 10"
+                    loading="lazy"
+                    decoding="async"
+                    onerror="this.style.opacity='0';"
+                  />
+                </div>
+              </article>
+
+              <!-- Photo 11 -->
+              <article class="gallery-slot-card">
+                <div class="gallery-slot-frame">
+                  <img
+                    src="images/gallery-11.jpg"
+                    alt="OlwillsTouch Care Foundation gallery photo 11"
+                    loading="lazy"
+                    decoding="async"
+                    onerror="this.style.opacity='0';"
+                  />
+                </div>
+              </article>
+
+              <!-- Photo 12 -->
+              <article class="gallery-slot-card">
+                <div class="gallery-slot-frame">
+                  <img
+                    src="images/gallery-12.jpg"
+                    alt="OlwillsTouch Care Foundation gallery photo 12"
+                    loading="lazy"
+                    decoding="async"
+                    onerror="this.style.opacity='0';"
+                  />
+                </div>
+              </article>
+
+              <!-- Photo 13 -->
+              <article class="gallery-slot-card">
+                <div class="gallery-slot-frame">
+                  <img
+                    src="images/gallery-13.jpg"
+                    alt="OlwillsTouch Care Foundation gallery photo 13"
+                    loading="lazy"
+                    decoding="async"
+                    onerror="this.style.opacity='0';"
+                  />
+                </div>
+              </article>
+
+              <!-- Photo 14 -->
+              <article class="gallery-slot-card">
+                <div class="gallery-slot-frame">
+                  <img
+                    src="images/gallery-14.jpg"
+                    alt="OlwillsTouch Care Foundation gallery photo 14"
+                    loading="lazy"
+                    decoding="async"
+                    onerror="this.style.opacity='0';"
+                  />
+                </div>
+              </article>
+
+              <!-- Photo 15 -->
+              <article class="gallery-slot-card">
+                <div class="gallery-slot-frame">
+                  <img
+                    src="images/gallery-15.jpg"
+                    alt="OlwillsTouch Care Foundation gallery photo 15"
+                    loading="lazy"
+                    decoding="async"
+                    onerror="this.style.opacity='0';"
+                  />
+                </div>
+              </article>
+
             </div>
-          </article>
+          </section>
+
+          <!-- Group Container 2: Items Given to the Communities (4 Photos, Photo-Only) -->
+          <section class="gallery-group" aria-labelledby="galleryGroup2Title">
+            <div class="gallery-group__header">
+              <h3 id="galleryGroup2Title" class="gallery-group__title">Items Given to the Communities</h3>
+            </div>
+
+            <div class="gallery-group__grid" aria-label="Items Given to the Communities">
+
+              <!-- Photo 7 -->
+              <article class="gallery-slot-card">
+                <div class="gallery-slot-frame">
+                  <img
+                    src="images/gallery-7.jpg"
+                    alt="OlwillsTouch Care Foundation gallery photo 7"
+                    loading="lazy"
+                    decoding="async"
+                    onerror="this.style.opacity='0';"
+                  />
+                </div>
+              </article>
+
+              <!-- Photo 8 -->
+              <article class="gallery-slot-card">
+                <div class="gallery-slot-frame">
+                  <img
+                    src="images/gallery-8.jpg"
+                    alt="OlwillsTouch Care Foundation gallery photo 8"
+                    loading="lazy"
+                    decoding="async"
+                    onerror="this.style.opacity='0';"
+                  />
+                </div>
+              </article>
+
+              <!-- Photo 9 -->
+              <article class="gallery-slot-card">
+                <div class="gallery-slot-frame">
+                  <img
+                    src="images/gallery-9.jpg"
+                    alt="OlwillsTouch Care Foundation gallery photo 9"
+                    loading="lazy"
+                    decoding="async"
+                    onerror="this.style.opacity='0';"
+                  />
+                </div>
+              </article>
+
+              <!-- Photo 16 -->
+              <article class="gallery-slot-card">
+                <div class="gallery-slot-frame">
+                  <img
+                    src="images/gallery-16.jpg"
+                    alt="OlwillsTouch Care Foundation gallery photo 16"
+                    loading="lazy"
+                    decoding="async"
+                    onerror="this.style.opacity='0';"
+                  />
+                </div>
+              </article>
+
+            </div>
+          </section>
+
+          <!-- Future gallery photo containers: duplicate a .gallery-group block above this line -->
 
         </div>
 

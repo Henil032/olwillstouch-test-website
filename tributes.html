@@ -8,7 +8,8 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" /></noscript>
   <script>
     if (localStorage.getItem('nexora-theme') === 'dark') {
       document.documentElement.setAttribute('data-theme', 'dark');
@@ -17,9 +18,35 @@
     }
   </script>
   <style>
-    html { background-color: #F5EFE6; }
-    html[data-theme="dark"] { background-color: #0F1714; }
+    html, body { background-color: #F5EFE6; }
+    html[data-theme="dark"], html[data-theme="dark"] body { background-color: #0F1714; }
   </style>
+  <script type="speculationrules">
+  {
+    "prefetch": [
+      {
+        "where": {
+          "and": [
+            { "href_matches": "/*" },
+            { "not": { "selector_matches": "[target='_blank'], [download], [href^='#'], [href^='mailto:'], [href^='tel:'], [href$='.php'], [href*='#']" } }
+          ]
+        },
+        "eagerness": "moderate"
+      }
+    ],
+    "prerender": [
+      {
+        "where": {
+          "and": [
+            { "href_matches": "/*" },
+            { "not": { "selector_matches": "[target='_blank'], [download], [href^='#'], [href^='mailto:'], [href^='tel:'], [href$='.php'], [href*='#'], [href*='tributes.html']" } }
+          ]
+        },
+        "eagerness": "moderate"
+      }
+    ]
+  }
+  </script>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body id="top">

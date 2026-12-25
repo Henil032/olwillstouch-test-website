@@ -1231,16 +1231,10 @@ if (focusItems.length > 0) {
     typeof window.matchMedia === 'function' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // A. Seamless Page Arrival & Reset on bfcache back/forward
-  if (!prefersReducedMotion) {
-    document.body.classList.add('page-entering');
-    window.setTimeout(() => {
-      document.body.classList.remove('page-entering');
-    }, 450);
-  }
-
+  // A. Instant Page Arrival & Reset on bfcache back/forward
+  // (Legacy page-entering opacity fade removed; handled by native CSS @view-transition)
   window.addEventListener('pageshow', () => {
-    document.body.classList.remove('page-leaving');
+    document.body.classList.remove('page-leaving', 'page-entering');
   });
 
   // B. Navbar Scroll Elevation + Hero Depth
@@ -1529,46 +1523,9 @@ if (focusItems.length > 0) {
     }
   }
 
-  // E. Smooth Cross-Page Transition Fade for Internal HTML Links
-  if (!prefersReducedMotion) {
-    document.addEventListener('click', (e) => {
-      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
-        return;
-      }
-
-      const link = e.target.closest('a[href]');
-      if (!link) return;
-      if (link.hasAttribute('download') || link.target === '_blank') return;
-
-      const href = link.getAttribute('href');
-      if (
-        !href ||
-        href.startsWith('#') ||
-        href.startsWith('mailto:') ||
-        href.startsWith('tel:') ||
-        href.startsWith('javascript:')
-      ) {
-        return;
-      }
-
-      let dest;
-      try {
-        dest = new URL(href, window.location.href);
-      } catch {
-        return;
-      }
-
-      if (dest.origin !== window.location.origin) return;
-      if (dest.pathname === window.location.pathname && dest.hash) return;
-      if (!/\.html?$/i.test(dest.pathname)) return;
-
-      e.preventDefault();
-      document.body.classList.add('page-leaving');
-      window.setTimeout(() => {
-        window.location.href = dest.href;
-      }, 200);
-    });
-  }
+  // E. Cross-Page Navigation
+  // (Legacy 200ms setTimeout + page-leaving opacity:0 interceptor removed so links
+  //  navigate immediately via native @view-transition and Speculation Rules prerender.)
 
   // F. Subtle Scroll-Spy Active Link Highlight on Homepage Sections
   const spySections = Array.from(document.querySelectorAll('main section[id], body > section[id]'));
